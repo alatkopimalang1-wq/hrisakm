@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Filament\Resources\WorkShifts;
+
+use App\Filament\Resources\WorkShifts\Pages\CreateWorkShift;
+use App\Filament\Resources\WorkShifts\Pages\EditWorkShift;
+use App\Filament\Resources\WorkShifts\Pages\ListWorkShifts;
+use App\Filament\Resources\WorkShifts\Schemas\WorkShiftForm;
+use App\Filament\Resources\WorkShifts\Tables\WorkShiftsTable;
+use App\Models\WorkShift;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class WorkShiftResource extends Resource
+{
+    protected static ?string $model = WorkShift::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;
+
+    protected static ?string $navigationLabel = 'Shift Kerja';
+
+    protected static ?string $modelLabel = 'Shift Kerja';
+
+    protected static ?int $navigationSort = 4;
+
+    public static function form(Schema $schema): Schema
+    {
+        return WorkShiftForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return WorkShiftsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListWorkShifts::route('/'),
+            'create' => CreateWorkShift::route('/create'),
+            'edit' => EditWorkShift::route('/{record}/edit'),
+        ];
+    }
+}
